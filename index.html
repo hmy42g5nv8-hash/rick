@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RICK & MORTY</title>
+    <link rel="stylesheet" href="styless.css">
+</head>
+<body>
+    <header class="shadow">
+        <div class="container-logo">
+            <img src="assets/logo pactica1 copy.JPG" alt="">
+        </div>
+        <div>
+            MI NOMBRE ES
+        </div>
+    </header>
+    <section class="main-container">
+        <p>Active Theory Team</p>
+        <h1>Rick and
+            Morty
+        </h1>
+        <span>Television & Film/ Nomine</span>
+
+    </section>
+    
+    <div class="search">
+        <input class="shadow" type="text" placeholder="Buscar Persona">
+        <button>Buscar</button>
+    </div>
+    <section id="personajes">
+      
+    </section>
+    <div>
+      <button id="btn-load-more">
+         cargar mas personajes
+      </button>
+    </div>
+</body>
+
+    <script>
+  async function obtener_personajes(){
+    const url = "https://rickandmortyapi.com/api/character";
+    const response = await fetch(url)
+      .then(res=>res.json())
+      .catch(err=>console.log(err));
+    const personajes = response.results;
+    console.log('array',personajes);
+    const contenedor = document.getElementById('personajes')
+    personajes.forEach((element) => {
+      const contenedor_personaje = document.createElement('div');
+      const imagen = document.createElement('img')
+      imagen.src = element.image
+      contenedor_personaje.appendChild(imagen)
+      contenedor.appendChild(contenedor_personaje)
+    });
+  }
+  function loadMore(){
+   console.log('load more');
+  }
+  const btn=document.getElementById('btn-load-more')
+  btn.addEventListener('click',loadMore);
+   obtener_personajes();
+</script>
+</html>
